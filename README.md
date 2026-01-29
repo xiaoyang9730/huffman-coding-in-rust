@@ -1,0 +1,5 @@
+# Huffman-rs
+
+This crate uses [huffman encoding] to compress files (losslessly).
+
+[huffman encoding]: https://en.wikipedia.org/wiki/Huffman_coding
