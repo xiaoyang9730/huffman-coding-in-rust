@@ -44,7 +44,7 @@ impl Encoder {
 
         // Data
 
-        self.buf_reader.seek(SeekFrom::Start(0));
+        self.buf_reader.rewind();
         let mut bit_counter: u64 = 0;
         let mut byte: u8 = 0;
         for_each_filled_buf(&mut self.buf_reader, |buf| {
@@ -80,7 +80,7 @@ fn construct_huffman_tree(buf_reader: &mut BufReader<File>) -> io::Result<(Huffm
 
     let mut table: MessageFrequencyTable = [0; 256];
 
-    buf_reader.seek(SeekFrom::Start(0));
+    buf_reader.rewind();
     for_each_filled_buf(buf_reader, |buf| {
         buf.iter().for_each(|&message| table[message as usize] += 1);
     })?;
